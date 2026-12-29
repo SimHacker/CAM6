@@ -38,6 +38,53 @@ which Don credits to the Self project's technology, which found its way into Jav
 - [CAM6.js source](javascript/CAM6.js)
 - [Toffoli and Margolus's book](https://donhopkins.com/home/Tommaso_Toffoli_Norman_Margolus_Cellular_Automata_Machines.pdf)
 
+## How it grew
+
+From the comments at the top of CAM6.js: it began as a CAM-6 simulator in C and Forth, compatible
+with Toffoli and Margolus's Forth software. Don found the hardware and the book, wrote an emulator of
+the hardware in C, linked it into Mitch Bradley's Sun Forth, and made Forth maps of its data
+structures, so the book's rule programs ran on the simulator. Then it took on a life of its own,
+with many more rules and image-processing effects, and was translated to C++ and Python, and finally
+rewritten from the ground up in JavaScript.
+
+## Rules you can play
+
+The CAM-6's neighborhoods are its address lines: Moore's eight neighbors and the center, von
+Neumann's four, and Margolus's rotationally symmetric blocks, good for billiard balls, with an extra
+phase of time. Beyond the book's rules (billiard balls, critters, Tron, Brian's Brain, Life), Don's
+own include:
+
+- **The worms**, Belousov–Zhabotinsky reactions in three temperaments: yuppie worms, uptight and
+  angular; middle-class worms, rolly-polly; and bohemian worms, rough and rustic.
+- **The marbles**, heat diffusions that carry the remainder of each average on to the next cell,
+  like error-diffusion dithering, so heat tunnels through several cells a frame. They wrap from 255
+  to 0 and boil. Wavy, fiery, freaky, twisty, twistier and fuzzy marble choose among sixteen
+  convolution kernels by a phase offset that shifts with time, with each cell's value, and with x
+  and y, which stirs, twists and zigzags them. The "frob" target heats or cools the whole system,
+  and the mouse wheel does it by hand.
+- **Funky Flower**, where the top four bits of each cell choose its kernel, so you paint planets
+  and moons that each flow their own way in a wrapped universe.
+- **RISCA**, the ridiculous instruction set cellular automaton: the top four bits are an opcode and
+  the bottom four the data, so you paint with rules, Life beside Brian's Brain beside copiers that
+  slide data off in one direction, logic gates, and TORBEN, a more turbulent ANNEAL that slithers
+  over everything like gray goo.
+
+## SimCity and live performance
+
+SimCityNet for Unix has the cellular automata built in, drawn with SimCity's own tiles: traffic,
+grass and fire happen to be in an interesting order, the editing tools paint cells, and the monster
+still stomps around. The same code also ran full screen in a framework for performing live graphics
+to music, with drawing tools, a joystick, overlapping rectangles each running its own rule, rules
+that keep symmetry, and Freaky Putty, Don's Interval Research video effect, feeding a camera's video
+back through the cellular automata at parties and raves, where people saw themselves in the
+graphics.
+
+- [CAM6 Demo (2022)](https://www.youtube.com/watch?v=LyLMHxRNuck)
+- [Cellular SimCity (2016)](https://www.youtube.com/watch?v=P8KJ--drZO8)
+- [Cellular Automata Demo, live (2016)](https://www.youtube.com/watch?v=nQQBmkmmCw4)
+- [Cellular Automata and Video Feedback Demo Reel (2016)](https://www.youtube.com/watch?v=eCVJ08gK2o8)
+- [Freaky Putty](https://donhopkins.com/home/interval/freaky-putty.html)
+
 ## Making it fast on a CPU
 
 Three techniques, described in the code's own comments:
